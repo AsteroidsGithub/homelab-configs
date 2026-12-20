@@ -202,6 +202,21 @@ services:
     ports:
       - 8089:8089
 
+  lidarr:
+    container_name: lidarr
+    image: lscr.io/linuxserver/lidarr:latest
+    restart: unless-stopped
+    environment:
+      PUID: "1000"
+      PGID: "1000"
+      TZ: Pacific/Auckland
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - lidarr:/config
+      - /mnt/media:/media
+    ports:
+      - 8686:8686
+
 volumes:
   qbittorrent:
   prowlarr:
@@ -215,3 +230,4 @@ volumes:
   dispatcharr:
   bazarr:
   hls-restream:
+  lidarr:
